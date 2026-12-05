@@ -133,7 +133,7 @@ $("form").addEventListener("submit", async e => {
       await signInWithEmailAndPassword(auth, email, pass);
     }
   } catch (err) {
-    $("msg").textContent = errors[err.code] || "Bir sorun oluştu. Bilgilerini kontrol edip tekrar dene.";
+    $("msg").textContent = errors[err.code] || ("Bir sorun oluştu. Hata kodu: " + (err.code || err.message));
   }
   $("go").disabled = false;
 });
